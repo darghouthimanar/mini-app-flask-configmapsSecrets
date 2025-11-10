@@ -1,10 +1,7 @@
-# k8s/web-deployment.yaml
 apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: web-deployment
-  labels:
-    app: web
 spec:
   replicas: 1
   selector:
@@ -20,14 +17,8 @@ spec:
         image: manardarghouthi/miniappproject:latest
         ports:
         - containerPort: 8080
-        env:
-        - name: DB_HOST
-          value: "db-service"
-        - name: DB_PORT
-          value: "5432"
-        - name: DB_USER
-          value: "appuser"
-        - name: DB_PASSWORD
-          value: "apppassword"
-        - name: DB_NAME
-          value: "appdb"
+        envFrom:
+        - configMapRef:
+            name: app-config
+        - secretRef:
+            name: app-secret

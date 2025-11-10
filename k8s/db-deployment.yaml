@@ -1,10 +1,7 @@
-# k8s/db-deployment.yaml
 apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: db-deployment
-  labels:
-    app: db
 spec:
   replicas: 1
   selector:
@@ -22,14 +19,23 @@ spec:
         - containerPort: 5432
         env:
         - name: POSTGRES_DB
-          value: "appdb"
+          valueFrom:
+            configMapKeyRef:
+              name: app-config
+              key: DB_NAME
         - name: POSTGRES_USER
-          value: "appuser"
+          valueFrom:
+            secretKeyRef:
+              name: app-secret
+              key: DB_USER
         - name: POSTGRES_PASSWORD
-          value: "apppassword"
+          valueFrom:
+            secretKeyRef:
+              name: app-secret
+              key: DB_PASSWORD
         volumeMounts:
-        - name: postgres-storage
+        - name: postgres-data
           mountPath: /var/lib/postgresql/data
       volumes:
-      - name: postgres-storage
+      - name: postgres-data
         emptyDir: {}

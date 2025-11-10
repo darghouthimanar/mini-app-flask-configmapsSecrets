@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-config       # Nom du ConfigMap
+data:
+  DB_HOST: db-service    # Nom du service qui expose ta DB (ou IP)
+  DB_PORT: "5432"        # Port de la base de données, doit être une chaîne de caractères
+  DB_NAME: appdb         # Nom de la base de données
+
